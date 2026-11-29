@@ -1,0 +1,87 @@
+---
+title: 'VueFes Japan 2026 パネルのモデレーターをした #vuefes'
+description: 'JavaScriptエコシステムの境界線を問い直す というタイトルでパネルディスカッションのモデレーターをした'
+tags: ['web', 'ecosystem']
+publishedAt: 2026-10-24T23:50:52.302+09:00[Asia/Tokyo]
+updatedAt: 2026-11-29T21:23:52.302+09:00[Asia/Tokyo]
+---
+
+import { LinkCard } from '../../src/context/post/components/LinkCard';
+
+## はじめに
+
+VueFes Japan 2026 というイベントが開催された。
+
+<LinkCard href="https://vuefes.jp/2026/" />
+
+2 トラックでパネルディスカッションが行われ、 Evan、古川さん、Alistair、Leo と JavaScript エコシステムについて議論する時間を頂いた。
+
+## パネルディスカッション
+
+パネルのタイトルは「JavaScript エコシステムの境界線を問い直す」。
+私はそれらのツールを日々使う側の人間として、つくる側の人たちがいまエコシステムをどう見ているのかを聞く役回りだった。
+
+![Evan、古川さん、Alistair、Leo、りんたろー 5 人がパネルディスカッションをしている様子](./vuefes_0.jpg)
+
+### 登壇者の所属がややこしい
+
+このパネルを準備していて最初に困ったのは、登壇者の所属を一言で説明できないことだった。
+
+Evan は Vue と Vite の作者であり、 VoidZero を立ち上げてツールチェーンをつくってきたが、 VoidZero は Cloudflare に加わった。
+Alistair は Bun のチームにいて、その Bun は Anthropic に加わった。
+Leo は Deno のチームで JSR に関わっているが、その Deno を開発する Deno Land はつい最近 Cloudflare に移ったばかりだ。
+そして古川さんは、どこかの企業のツールというよりも Node.js とそのコミュニティの側から JavaScript を見てきた人である。
+
+一年前の時点で、この並びを予想できた人はほとんどいなかったと思う。
+少なくとも私は予想していなかった。
+ツール同士の境界だけでなく、それをつくる組織の境界まで、この一年で大きく動いた。
+
+### Bun が runtime の枠を超えてきている
+
+もう 1 つ、準備中ずっと頭にあったのが Bun の動きである。
+
+Bun は最初から runtime だけでなく、 package manager や bundler、 test runner を 1 つのバイナリにまとめてきた。
+最近はそこに type checker や formatter まで加わろうとしている。
+JavaScript を AOT 処理するという理想のもとで、これまで別々のプロジェクトが担ってきた領域を 1 つずつ取り込んでいるように見える。
+
+一方で、 VoidZero も Vite を中心に parser, linter, formatter, bundler を揃えた統合ツールチェーンをつくってきた。
+同じ領域を、別々のチームが、それぞれ自前でつくっている。
+しかもそのチームはいま、それぞれ別の大きな企業の中にいる。
+
+使う側からすると、これは素朴に不思議な状況だ。
+なぜ同じものを別々につくるのか。
+共有できる部分はないのか。
+企業に入ったことで、その判断は変わったのか。
+そしてこの先、エコシステムはどうなってしまうのか。
+
+このパネルでは、それを直接聞いてみたかった。
+
+## 事前の連絡
+
+パネルの前に、登壇者のみなさんへ Discord で以下のようなメッセージを送った。
+
+> Hi everyone! I'm Rintaro Itokawa, and I'll be moderating the panel.
+>
+> I'm looking forward to speaking with you all about "Rethinking the Boundaries of the JavaScript Ecosystem." As someone who uses these tools, I'm excited to hear the perspectives of the people building them.
+>
+> I'd love to leave room for questions that come up naturally and for conversations among you along the way. There's no need to prepare anything in advance—just come ready for a relaxed discussion.
+>
+> Looking forward to meeting you all!
+
+送ったのはこれで全部だ。
+本当はもっと、上に書いたような問題意識や、なぜこの 4 人に話を聞きたいのかを書きたかった。
+ただ、事前に問いを渡しすぎると、当日の会話が答え合わせになってしまう気がして、あえて短くした。
+
+## おわりに
+
+1 年前、誰もいまのエコシステムの姿を想像していなかった。
+ツールの境界も、組織の境界も、想像を超える速度で動いている。
+このパネルで 1 つの答えが出たわけではないが、つくる側の人たちがその変化をどう受け止めているのかを、直接聞けたのは本当に貴重な経験だった。
+
+![Evan、古川さん、Alistair、Leo、りんたろー 5 人での記念撮影](./vuefes_1.jpg)
+
+登壇してくださった Evan、古川さん、Alistair、Leo、そして VueFes Japan 2026 のスタッフのみなさん、会場で聞いてくださったみなさん、ありがとうございました。
+
+## 番外編: 事の発端
+
+![売り渡される様子](./vuefes_2.png)
