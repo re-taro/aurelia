@@ -71,6 +71,26 @@ globalStyle(`:where(${markdown}) p`, {
 	margin: `${calc.multiply(vars.space, 2)} 0`,
 });
 
+// blockquote
+globalStyle(`:where(${markdown}) blockquote`, {
+	margin: `${calc.multiply(vars.space, 2)} 0`,
+	paddingLeft: calc.multiply(vars.space, 1.5),
+	borderLeft: `3px solid ${vars.color['brand.alpha']}`,
+});
+globalStyle(`:where(${markdown}) blockquote > p`, {
+	...vars.typography['normal.8'],
+	margin: 0,
+});
+globalStyle(`:where(${markdown}) blockquote > p + p`, {
+	marginTop: vars.space,
+});
+globalStyle(`:where(${markdown}) blockquote > :first-child`, {
+	marginTop: 0,
+});
+globalStyle(`:where(${markdown}) blockquote > :last-child`, {
+	marginBottom: 0,
+});
+
 // code
 globalStyle(`:where(${markdown}) :is(p, th, td) > code`, {
 	fontFamily: 'ui-monospace, "Cascadia Code", "Source Code Pro", Menlo, Consolas, "DejaVu Sans Mono", monospace',
