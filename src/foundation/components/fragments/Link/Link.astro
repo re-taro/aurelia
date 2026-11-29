@@ -6,8 +6,13 @@ import * as styles from './styles.css';
 type Props = HTMLAttributes<'a'>;
 
 const { href, target, rel, ...rest } = Astro.props;
+
+// @astrojs/compiler-rs 0.4.1 からコンポーネントのタグの間にあるテキストの改行やインデントが残るようになった。
+// oxfmt は長い <Link> の中身を改行して書くので、そのままだとリンクの前後に空白が出る。前後の空白はここで落とす
+const rendered = Astro.slots.has('default') ? await Astro.slots.render('default') : '';
+const children = rendered.trim();
 ---
 
 <a {...rest} class={styles.a} rel={target === '_blank' ? 'noreferrer' : rel} href={href} target={target}>
-	<slot />
+	<Fragment set:html={children} />
 </a>

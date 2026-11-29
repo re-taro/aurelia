@@ -21,6 +21,13 @@
 				"groupName": "shiki",
 				"matchPackageNames": ["/@shikijs/*/", "/shiki/"],
 				"semanticCommitType": "fix"
+			},
+			{
+				"description": "astro / @astrojs/* / preact / wrangler は peer で縛り合っていて単独だと CI が通らないので、major も含めて 1 つの PR にまとめる",
+				"groupName": "astro",
+				"matchPackageNames": ["astro", "@astrojs/**", "preact", "@preact/signals", "wrangler"],
+				"separateMajorMinor": false,
+				"semanticCommitType": "fix"
 			}
 		]
 	}
