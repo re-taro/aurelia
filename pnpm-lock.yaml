@@ -204,8 +204,8 @@ importers:
         specifier: 5.4.4
         version: 5.4.4
       entities:
-        specifier: 8.1.0
-        version: 8.1.0
+        specifier: 9.0.0
+        version: 9.0.0
       preact:
         specifier: 11.2.0
         version: 11.2.0(preact-render-to-string@6.8.3)
