@@ -39,7 +39,7 @@
 		"entities": "9.0.0",
 		"preact": "11.2.0",
 		"satori": "0.63.2",
-		"sharp": "0.35.5",
+		"sharp": "0.35.6",
 		"shiki": "4.6.0",
 		"temporal-polyfill-lite": "1.0.2",
 		"tslog": "5.5.0",
