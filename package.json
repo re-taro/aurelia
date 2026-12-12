@@ -66,7 +66,7 @@
 		"html-rewriter-wasm": "0.4.1",
 		"mdast-util-mdx-jsx": "3.2.2",
 		"oxfmt": "0.81.0",
-		"oxlint": "1.93.0",
+		"oxlint": "1.97.0",
 		"oxlint-tsgolint": "7.0.2009",
 		"rehype-katex": "7.0.1",
 		"remark-cjk-friendly": "2.3.4",
