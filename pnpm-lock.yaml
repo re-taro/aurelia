@@ -219,8 +219,8 @@ importers:
         specifier: 4.6.1
         version: 4.6.1
       temporal-polyfill-lite:
-        specifier: 1.0.2
-        version: 1.0.2
+        specifier: 1.0.3
+        version: 1.0.3
       tslog:
         specifier: 5.5.1
         version: 5.5.1
@@ -5227,8 +5227,8 @@ packages:
     engines: {node: '>=16'}
     hasBin: true
 
-  temporal-polyfill-lite@1.0.2:
-    resolution: {integrity: sha512-mR0ENWxg98cBOcU/+xGfh5tARaNTD6Q4qQhKM57ZmFMKuUk0L1iBFB4oEJJgB+dpo8nXH6yGt45swggIROEHeQ==}
+  temporal-polyfill-lite@1.0.3:
+    resolution: {integrity: sha512-01j4XMu/NqHw+YbTCmtW/zLXhreB0RSaqBZUWQOzHcrCDphLfbS1s+3j8Wv9gvYf8rPK43EZk4gRkDe1XoXvVw==}
 
   terminal-size@4.0.1:
     resolution: {integrity: sha512-avMLDQpUI9I5XFrklECw1ZEUPJhqzcwSWsyyI8blhRLT+8N1jLJWLWWYQpB2q2xthq8xDvjZPISVh53T/+CLYQ==}
@@ -11788,7 +11788,7 @@ snapshots:
       picocolors: 1.1.1
       sax: 1.6.1
 
-  temporal-polyfill-lite@1.0.2: {}
+  temporal-polyfill-lite@1.0.3: {}
 
   terminal-size@4.0.1: {}
 
