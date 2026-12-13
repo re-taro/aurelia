@@ -42,7 +42,7 @@
 		"sharp": "0.35.6",
 		"shiki": "4.6.1",
 		"temporal-polyfill-lite": "1.0.2",
-		"tslog": "5.5.0",
+		"tslog": "5.5.1",
 		"ufo": "1.6.4",
 		"unist-util-visit": "5.2.0"
 	},
