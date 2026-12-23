@@ -1,34 +1,79 @@
 {
 	"$schema": "https://docs.renovatebot.com/renovate-schema.json",
-	"extends": ["local>re-taro/renovate-config"],
+	"extends": ["config:best-practices", ":dependencyDashboard"],
+	"timezone": "Asia/Tokyo",
+	"schedule": ["* 0-6 */2 * *"],
+	"prHourlyLimit": 0,
+	"prConcurrentLimit": 0,
+	"labels": ["dependencies"],
+	"rangeStrategy": "pin",
+	"minimumReleaseAge": "7 days",
+	"commitMessagePrefix": "chore(deps):",
+	"commitMessageAction": "",
+	"commitMessageTopic": "{{depName}}",
+	"commitMessageExtra": "を {{#if isPinDigest}}{{{newDigestShort}}}{{else}}{{#if newVersion}}{{{newVersion}}}{{else}}{{{newValue}}}{{/if}}{{/if}} に更新",
+	"pin": { "commitMessageAction": "" },
+	"pinDigest": { "commitMessageAction": "" },
+	"replacement": {
+		"commitMessageAction": "",
+		"commitMessageExtra": "を {{{newName}}} {{#if newVersion}}{{{newVersion}}}{{else}}{{{newValue}}}{{/if}} に置き換え"
+	},
+	"lockFileMaintenance": { "commitMessageAction": "lockfile を更新" },
+	"vulnerabilityAlerts": { "labels": ["dependencies", "security"] },
 	"packageRules": [
 		{
-			"description": "e2e の Docker イメージ (e2e/Dockerfile) の Node は .tool-versions と同じ版にそろえる",
-			"groupName": "Node.js",
-			"matchDepNames": ["node"],
-			"matchManagers": ["asdf", "dockerfile"]
+			"description": "config:best-practices の security:minimumReleaseAgeNpm が npm を 3 日に上書きするため、npm も 7 日に揃える",
+			"matchDatasources": ["npm"],
+			"minimumReleaseAge": "7 days"
 		},
 		{
-			"description": "e2e の Docker イメージの digest の更新は e2e 自体が確かめるので、通れば automerge する",
-			"matchFileNames": ["e2e/Dockerfile"],
-			"matchUpdateTypes": ["digest"],
+			"description": "major 以外の更新は renovate/all-non-major の 1 ブランチ・1 PR にまとめ、CI (e2e / VRT を含む) が通れば automerge する。major は separateMajorMinor のデフォルトどおり依存ごとの PR になる",
+			"matchUpdateTypes": ["minor", "patch", "pin", "pinDigest", "digest"],
+			"groupName": "major 以外の依存",
+			"groupSlug": "all-non-major",
 			"automerge": true
+		},
+		{
+			"description": "0.x の minor は破壊的変更を含みうるので、まとめずに依存ごとの PR にして人がマージする。oxfmt は oxlint と同日リリースで対応が取れているため、まとめたままにする",
+			"matchCurrentVersion": "/^v?0\\./",
+			"matchUpdateTypes": ["minor"],
+			"matchPackageNames": ["!oxfmt"],
+			"groupName": null,
+			"groupSlug": null,
+			"automerge": false
+		},
+		{
+			"description": "0.0.x は patch でも破壊的変更を含みうるので、依存ごとの PR にして人がマージする",
+			"matchCurrentVersion": "/^v?0\\.0\\./",
+			"matchUpdateTypes": ["patch"],
+			"groupName": null,
+			"groupSlug": null,
+			"automerge": false
+		},
+		{
+			"description": "Node / pnpm の major は .tool-versions・package.json・e2e/Dockerfile を同じ PR で上げる",
+			"matchDepNames": ["node", "pnpm"],
+			"matchUpdateTypes": ["major"],
+			"groupName": "toolchain",
+			"groupSlug": "toolchain"
+		},
+		{
+			"description": "astro / @astrojs/* / preact / wrangler は peer で縛り合っていて単独だと CI が通らないので、まとめ PR から外し、major も含めて 1 つの PR にする",
+			"matchPackageNames": ["astro", "@astrojs/**", "preact", "@preact/signals", "wrangler"],
+			"groupName": "astro",
+			"groupSlug": "astro",
+			"separateMajorMinor": false
+		},
+		{
+			"description": "Playwright は npm と Docker イメージの版を揃える必要があり、ブラウザが変わると VRT のベースラインの撮り直しで止まりうるので、まとめ PR から外して 1 つの PR にする",
+			"matchPackageNames": ["@playwright/test", "mcr.microsoft.com/playwright"],
+			"groupName": "playwright",
+			"groupSlug": "playwright"
+		},
+		{
+			"description": "MCR は公開日時を返さず、Docker Hub の日時はイメージの再ビルドで新しくなるため、経過日数で待つと版が揃わない。Node と Playwright は待たずに揃えて上げる",
+			"matchDepNames": ["node", "@playwright/test", "mcr.microsoft.com/playwright"],
+			"minimumReleaseAge": null
 		}
-	],
-	"npm": {
-		"packageRules": [
-			{
-				"groupName": "shiki",
-				"matchPackageNames": ["/@shikijs/*/", "/shiki/"],
-				"semanticCommitType": "fix"
-			},
-			{
-				"description": "astro / @astrojs/* / preact / wrangler は peer で縛り合っていて単独だと CI が通らないので、major も含めて 1 つの PR にまとめる",
-				"groupName": "astro",
-				"matchPackageNames": ["astro", "@astrojs/**", "preact", "@preact/signals", "wrangler"],
-				"separateMajorMinor": false,
-				"semanticCommitType": "fix"
-			}
-		]
-	}
+	]
 }
