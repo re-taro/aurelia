@@ -33,8 +33,8 @@ RUN npm install --global "$(node -p 'require("./package.json").packageManager')"
 COPY . .
 
 RUN pnpm run e2e:build \
-  && mkdir -p .astro .wrangler node_modules/.mf \
-  && chmod -R a+rwX .astro .wrangler node_modules/.mf \
+  && mkdir -p .astro .cloudflare node_modules/.mf \
+  && chmod -R a+rwX .astro .cloudflare node_modules/.mf \
   && chmod a+rwX .
 
 ENTRYPOINT ["e2e"]

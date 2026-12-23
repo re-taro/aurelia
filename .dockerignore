@@ -3,11 +3,9 @@
 .github
 .claude
 .astro
-.wrangler
+.cloudflare
 .pnpm-store
 dist
-dist-e2e
-worker-configuration.d.ts
 e2e/__screenshots__
 e2e/test-results
 e2e/playwright-report

@@ -8,10 +8,9 @@ export const ROOT_DIRECTORY = path.resolve(import.meta.dirname, '..');
 export const E2E_DIRECTORY = import.meta.dirname;
 
 /**
- * e2e 用のビルドの出力先。通常の dist/ を上書きしないよう分ける。
- * Docker では e2e/ を手元のディレクトリで覆うので、e2e/ の外に置く
+ * ビルドの出力先。Build Output Specification で場所が決まっていて変えられないので、通常のビルドと同じ場所を上書きする
  */
-export const DIST_DIRECTORY = path.resolve(ROOT_DIRECTORY, 'dist-e2e');
+export const BUILD_OUTPUT_DIRECTORY = path.resolve(ROOT_DIRECTORY, '.cloudflare/output/v1');
 /**
  * 固定の記事。src/content.config.ts は AURELIA_CONTENTS_DIR があればこちらを読む
  */

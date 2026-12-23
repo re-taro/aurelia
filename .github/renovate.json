@@ -58,8 +58,8 @@
 			"groupSlug": "toolchain"
 		},
 		{
-			"description": "astro / @astrojs/* / preact / wrangler は peer で縛り合っていて単独だと CI が通らないので、まとめ PR から外し、major も含めて 1 つの PR にする",
-			"matchPackageNames": ["astro", "@astrojs/**", "preact", "@preact/signals", "wrangler"],
+			"description": "astro / @astrojs/* / preact / cf は peer や Build Output の形式で縛り合っていて単独だと CI が通らないので、まとめ PR から外し、major も含めて 1 つの PR にする",
+			"matchPackageNames": ["astro", "@astrojs/**", "preact", "@preact/signals", "cf"],
 			"groupName": "astro",
 			"groupSlug": "astro",
 			"separateMajorMinor": false

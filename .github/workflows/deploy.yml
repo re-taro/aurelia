@@ -36,4 +36,4 @@ jobs:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CF_API_TOKEN }}
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CF_ACCOUNT_ID }}
           HEAD_SHA: ${{ github.sha }}
-        run: pnpm exec wrangler deploy --message "${HEAD_SHA}"
+        run: pnpm exec cf deploy --prebuilt --message "${HEAD_SHA}"

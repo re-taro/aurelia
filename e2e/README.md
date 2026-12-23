@@ -61,23 +61,23 @@ e2e/
 
 `webServer` が 2 つ起動する。
 
-- `astro preview --outDir dist-e2e`: 本番と同じく workerd の上で動かす。`/api/og` の HTMLRewriter や Images binding もここを通る
+- `astro preview`: 本番と同じく workerd の上で動かす。`/api/og` の HTMLRewriter や Images binding もここを通る
 - `node e2e/server/origin.ts`: リンクカードの取得先の代わり
 
-e2e 用のビルド (`pnpm run e2e:build`) は `AURELIA_CONTENTS_DIR=./e2e/contents` で記事を差し替え、`dist-e2e/` に出す。通常の `dist/` は上書きしない。
+e2e 用のビルド (`pnpm run e2e:build`) は `AURELIA_CONTENTS_DIR=./e2e/contents` で記事を差し替える。出力先は通常のビルドと同じ `.cloudflare/output/v1/` で、上書きする。デプロイする前には `pnpm run build` をやり直す。
 
 ## 安定させるための仕組み
 
-| 揺れの原因                             | 対処                                                                                                        |
-| -------------------------------------- | ----------------------------------------------------------------------------------------------------------- |
-| 記事の追加・編集                       | 実際の記事ではなく `e2e/contents/` の固定の記事でビルドする。記事を書いてもベースラインは変わらない         |
-| OS やマシンごとの描画の違い            | 実行環境を Docker のイメージ (digest で固定) にそろえ、その中で撮ったものだけをベースラインにする           |
-| 背景のクラゲ (WebGL・乱数・時間で動く) | 撮るときだけ `resources/screenshot.css` で隠す。動いていることは `background.spec.ts` で別に確かめる        |
-| リンクカードの取得先 (外部のサイト)    | ブラウザの `/api/og?url=…` の取得先を、`server/origin.ts` に差し替える。`/api/og` 自体は本物が応答する      |
-| リンクカードのファビコン (Google)      | `resources/favicon.png` を返す。それ以外の外部オリジンへのリクエストは止めて、テストを失敗させる            |
-| `/api/og` のキャッシュ (`.wrangler/`)  | スタブの URL に実行ごとの ID (`E2E_RUN_ID`) を入れ、前の実行の応答を使わせない                              |
-| `client:visible` の島 (リンクカード)   | 撮る前にすべて画面に入れて hydrate させ、通信・フォント・画像のデコードが終わるまで待つ (`utils/settle.ts`) |
-| View Transition                        | 遷移が終わるのを待ってから次の操作をする (`waitForTransition`)。途中で次の遷移を始めると例外になる          |
+| 揺れの原因                              | 対処                                                                                                        |
+| --------------------------------------- | ----------------------------------------------------------------------------------------------------------- |
+| 記事の追加・編集                        | 実際の記事ではなく `e2e/contents/` の固定の記事でビルドする。記事を書いてもベースラインは変わらない         |
+| OS やマシンごとの描画の違い             | 実行環境を Docker のイメージ (digest で固定) にそろえ、その中で撮ったものだけをベースラインにする           |
+| 背景のクラゲ (WebGL・乱数・時間で動く)  | 撮るときだけ `resources/screenshot.css` で隠す。動いていることは `background.spec.ts` で別に確かめる        |
+| リンクカードの取得先 (外部のサイト)     | ブラウザの `/api/og?url=…` の取得先を、`server/origin.ts` に差し替える。`/api/og` 自体は本物が応答する      |
+| リンクカードのファビコン (Google)       | `resources/favicon.png` を返す。それ以外の外部オリジンへのリクエストは止めて、テストを失敗させる            |
+| `/api/og` のキャッシュ (`.cloudflare/`) | スタブの URL に実行ごとの ID (`E2E_RUN_ID`) を入れ、前の実行の応答を使わせない                              |
+| `client:visible` の島 (リンクカード)    | 撮る前にすべて画面に入れて hydrate させ、通信・フォント・画像のデコードが終わるまで待つ (`utils/settle.ts`) |
+| View Transition                         | 遷移が終わるのを待ってから次の操作をする (`waitForTransition`)。途中で次の遷移を始めると例外になる          |
 
 ## テストの書き方
 

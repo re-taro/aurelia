@@ -212,5 +212,5 @@
 		"browser": true,
 		"node": true
 	},
-	"ignorePatterns": ["dist/", ".astro/", "worker-configuration.d.ts", "node_modules/"]
+	"ignorePatterns": ["dist/", ".astro/", ".cloudflare/", "node_modules/"]
 }
