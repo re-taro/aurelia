@@ -1,0 +1,142 @@
+---
+title: 'React Compiler を憂いていた'
+description: 'React Compiler について思うことを書いてみる'
+tags: ['React', 'React Compiler']
+publishedAt: 2026-12-23T14:08:07.942+09:00[Asia/Tokyo]
+---
+
+import { LinkCard } from '../../src/context/post/components/LinkCard';
+
+## はじめに
+
+このブログでは、これまで React Compiler についていくつか記事を書いてきた。
+
+- [React Compiler の eslintSuppressionRules を考察してみる](/p/01HZCA49PAZZ1RKK05NV4XZATQ)
+- [React Compiler の opt-in と opt-out を整理する](/p/01J030HYBQ9T8NW4Q1GYH6NHHV)
+- [React Compiler はどのように値のメモ化を決定しているのか](/p/01JYX3YZ28EKWES8W1WJQKT30T)
+- [React Compiler はどのように値のメモ化を決定しているのか(InferMutationAliasingEffects 篇)](/p/01JZCRHSP96KXJEB325SBKY3DF)
+- [React Compiler はどのように値のメモ化を決定しているのか(InferMutationAliasingRanges 篇)](/p/01JZCRX248EHT04B93RNTZ0Z18)
+
+React Compiler の構想が発表された日から常に注目しており、実装を読みながら感度高くキャッチアップしてきたつもりである。
+そんな筆者は、ここしばらく React Compiler の行く末を憂いていた。
+しかし今日、 React 公式からの発表を受けて、その憂いは杞憂に終わった。
+
+そこで今回は、これまで React Compiler について考えていたことを振り返り、今回の発表をどう受け止めたのかをまとめる。
+
+## React Compiler teaches best practices
+
+去年、筆者は [React Conf 2025](/p/01K72ECG97DYRTNSG7CB6KB6J9) に参加した。
+React Compiler v1 が発表されたカンファレンスである。
+そのときの記事で筆者は次のように書いた。
+
+> また、 Lauren 氏は発表の最後に「React Compiler teaches best practices」と語った。
+> これはとても重要なことで、 React Compiler は単にコードを最適化するだけでなく、開発者がより良いコードを書く手助けをすることも目指している。
+> React Compiler は将来的な React の基盤になる、そう強く感じた。
+
+筆者はこの言葉を、 React Compiler は React core team のメンタルモデルをユーザーランドへダイレクトに展開できるものである、と解釈した。
+これまで React core team が考える React のベストプラクティスは、ドキュメントや core team の発言から読み取るしかなかった。
+それが React Compiler と eslint rules によって、静的解析という形で私達の手元へ届くようになった。
+筆者は、 React Compiler の価値はメモ化の自動化だけでなく、この点にもあると考えている。
+
+そしてこの解釈が正しいのであれば、 React Compiler には React core team の継続的な貢献が必要不可欠である。
+React core team が手を入れ続けなければ、 React Compiler が教えるベストプラクティスは、ある時点の React のものでしかなくなってしまうからだ。
+
+### ポータビリティへの不安
+
+同じ記事で、筆者は次のような戯言も書いていた。
+
+> ここからは私の戯言だが、React Compiler は現状 babel プラグインとして提供されており、実態としては babel AST を始めとした babel runtime に強く依存している。
+> そのため、昨今話題になる Rust 製の高速なコンパイラ基盤を用いた技術との親和性が低いと感じている。
+> 技術の民主化が進む中で、より多くの人々がコンパイラ技術の恩恵を受けるためには、 React Compiler 自体もより多くの基盤で動作することが望ましいと考えている。
+>
+> また、私が個人的に恐れているのは React Compiler と TypeScript Compiler が同じで、挙動が唯一の仕様になっていて、ドキュメントとしての仕様が存在しないことだ。
+> これは、先程の技術の民主化の観点からも問題があると考えている。
+> 長らくの間 TypeScript Compiler の別言語による再実装は試みられたが、互換性を保つことが難しく、最終的には Microsoft 自身が人を投入し別言語による再実装した。
+> React Compiler も同様の問題に直面する可能性があると考えている。
+
+これについて Joe Savona 氏へ質問した際に、次の回答をもらった。
+
+> About formalization of the compiler — we're still iterating substantially on the core of the compiler and the kinds of things that we're building on top of it. For example, all the stuff we built for Forest and Fir that isn't OSS yet, plus more external experiments we didn't even have time to get into
+>
+> With complicated systems like the compiler (and TypeScript) it really does not make sense to have multiple implementations. The language spec is the shared, formalized thing. That's what lets the community build incredible tooling around it.
+>
+> So the path for things like biome or oxlint is that we should wrap the existing compiler in a lightweight Rust plugin that just executes the JS version
+
+複雑なシステムにおいて複数実装は意味をなさない、というのは筆者も同意見である。
+
+一方で、ツールチェインという側面では、 babel plugin であり、すべてのロジックが TypeScript で書かれていることには限界があるとも感じていた。
+エコシステムが Rust 製の基盤へ移行していく中で、 JS 版をそのまま実行する軽量なラッパーだけで十分なのかは疑問だった。
+そのため、 Rust などから呼び出しやすい形にならないものかとずっと思っていた。
+
+## Rust edition is coming soon
+
+そんな中、今年の始めに Joe 氏が次のようにツイートした。
+
+> React Compiler: Rust edition is coming soon. We've ported the majority of the passes using AI. When the initial port finishes we'll do some updates to get the code in a state we're happy to maintain, then extensive testing and look at performance. More to come soon
+>
+> --- https://x.com/en_JS/status/2031606726689173846
+
+React core team 自身による Rust port の発表である。
+複数実装は意味をなさないと語った React core team が、自ら Rust による実装を用意する。
+1st party の実装が Rust にあれば、筆者が感じていたポータビリティへの不安は解消される。
+この発表を見て、新しい時代が始まると感じた。
+ただ、今振り返るとそれは錯覚だった。
+
+## それぞれの React Compiler
+
+実際には、 swc と oxc のそれぞれに React Compiler の実装が存在する状況になった。
+どちらも React のリポジトリにある 1st party な Rust port を出発点としているが、その扱い方は異なっている。
+
+swc は 1st party の Rust port をほぼそのまま使用し、 swc の AST との変換層だけを持っている。
+一方で oxc は、 1st party の Rust port を意識しつつもコンパイラ本体を自分たちのリポジトリに取り込み、独自にパフォーマンスチューニングを行っていた。
+また、 1st party の実装は以前ほどの勢いではメンテナンスされなくなっていた。
+
+複数実装は意味をなさないと言われていたにも関わらず、気づけば実装が複数存在していた。
+そして、最も活発に開発されているのは 1st party ではない実装だった。
+
+さらに同じ時期に、 Joe Savona 氏や Lauren Tan 氏など、 React core team の中でも Compiler に深く関わっていた人たちが相次いで姿を消してしまった。
+
+筆者は先ほど、 React Compiler には React core team の継続的な貢献が必要不可欠であると述べた。
+その中心にいた人たちがいなくなったとき、 React Compiler は真の意味で React Compiler として成り立つのだろうか、という疑問を持った。
+このまま実装だけが各所に散らばってしまうのではないかと考えていた。
+そうなれば、 React core team のメンタルモデルはもう React Compiler に反映されなくなる。
+
+また、 oxc や swc 、 Rstack のメンテナの中にも、実装が並び立つこの状況に少なからず不満を感じていた人はいたのだろうと想像している。
+上流の方針が見えないまま、それぞれの基盤の上で互換性を保ち続けるのは、簡単なことではない。
+
+<LinkCard href="https://github.com/react/react/pull/36921" />
+
+このままどうなってしまうのだろうと、筆者はずっともやもやしていた。
+
+## 杞憂だった
+
+そんな中で、今日 React 公式から次の発表があった。
+
+> We’re excited to share that the Oxc React Compiler has been transferred to React, and we plan to release it as the official React Compiler!
+> https://github.com/react/compiler
+>
+> ---https://x.com/reactjs/status/2135489899654517127?a=sziB3W4d_rsW341RJyY&s=20
+
+> Given the performance, compatibility, and maturity of the Oxc React Compiler, we believe it's the best foundation for the future of React.
+>
+> By adopting the Oxc version, we can focus our efforts on improving a single implementation across tools.
+
+oxc 版の React Compiler が `react/compiler` として React 公式に取り込まれた。
+
+ここでも oxc 、ここでも VoidZero なのか......！！！！という気持ちにもなった。
+しかし、技術の進化という意味では正当進化であると感じている。
+実装が 1 つに収束することは、 Joe 氏が語っていた「複数実装は意味をなさない」という考えとも一致している。
+各ツールのメンテナも、今後は 1 つの実装の改善に集中できる。
+
+そして、リポジトリを見ると Joe Savona 氏を始め、 cpojer 氏や sebmck 氏のコントリビュートがすでに見える。
+
+一度は React core team のメンタルモデルがもう反映されなくなるのかもしれないと思っていたが、杞憂だった。
+実装が生まれた場所は React core team の外であるが、 React core team のメンタルモデルを知る人たちがそこへ手を入れている。
+これは、筆者が React Compiler に求めていたことそのものである。
+
+## おわりに
+
+今回の発表は、 React Compiler を構想の発表から追いかけてきた筆者にとって、メモリアルな出来事である。
+React Compiler の実装が散らばっていく状況をずっと憂いていたが、 `react/compiler` という形で 1 つに収束した。
+また、 React core team のメンタルモデルを知る人たちのコントリビュートも続いている。
+React Compiler は、これからも私達にベストプラクティスを教えてくれる存在であり続けると感じている。
