@@ -37,12 +37,13 @@ jobs:
           PR_NUMBER: ${{ github.event.pull_request.number }}
           HEAD_SHA: ${{ github.event.pull_request.head.sha }}
         run: |
-          pnpm exec wrangler versions upload \
+          pnpm exec cf workers versions create \
+            --prebuilt \
             --preview-alias "pr-${PR_NUMBER}" \
             --message "PR #${PR_NUMBER} (${HEAD_SHA})"
           url="$(jq -r 'select(.type == "version-upload") | .preview_alias_url // empty' "$WRANGLER_OUTPUT_FILE_PATH")"
           if [ -z "$url" ]; then
-            echo "::error::Preview URL is not available. Check that preview_urls is enabled for the Worker."
+            echo "::error::Preview URL is not available. Check that previewUrls is enabled for the Worker."
             exit 1
           fi
           echo "url=$url" >> "$GITHUB_OUTPUT"

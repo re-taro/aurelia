@@ -6,7 +6,7 @@ import { defineConfig, devices } from '@playwright/test';
 import {
 	APP_ORIGIN,
 	APP_PORT,
-	DIST_DIRECTORY,
+	BUILD_OUTPUT_DIRECTORY,
 	E2E_DIRECTORY,
 	E2E_LAUNCH_OPTIONS,
 	E2E_LOCALE,
@@ -21,7 +21,7 @@ const isCI = process.env['CI'] != null;
 const baseline = process.env['E2E_BASELINE'] ?? 'local';
 
 // webServer は globalSetup より先に起動するので、ビルドの有無はここで確かめる
-if (!existsSync(path.resolve(DIST_DIRECTORY, 'server/entry.mjs'))) {
+if (!existsSync(path.resolve(BUILD_OUTPUT_DIRECTORY, 'workers/default/bundle/entry.mjs'))) {
 	throw new Error('e2e 用のビルドがありません。先に `pnpm run e2e:build` を実行してください。');
 }
 
@@ -73,7 +73,7 @@ export default defineConfig<{ deviceType: DeviceType }>({
 	webServer: [
 		{
 			// 本番と同じく workerd の上で動かす。/api/og などのサーバー側の処理もここを通る
-			command: `node_modules/.bin/astro preview --outDir ${DIST_DIRECTORY} --port ${String(APP_PORT)}`,
+			command: `node_modules/.bin/astro preview --port ${String(APP_PORT)}`,
 			cwd: ROOT_DIRECTORY,
 			reuseExistingServer: !isCI,
 			stdout: 'ignore',

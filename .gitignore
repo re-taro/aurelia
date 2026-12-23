@@ -1,6 +1,5 @@
 .astro/
 dist/
-dist-e2e/
 node_modules/
 tsconfig.tsbuildinfo/
 storybook-static/
@@ -8,6 +7,5 @@ playwright-report/
 playwright-report-dev/
 test-results
 e2e/__screenshots__/local/
-.wrangler/
-worker-configuration.d.ts
+.cloudflare/
 .pnpm-store/

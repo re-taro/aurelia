@@ -14,13 +14,13 @@
 		"build": "astro build",
 		"dev": "astro dev",
 		"e2e": "docker compose -f e2e/compose.yml run --build --rm playwright",
-		"e2e:build": "AURELIA_CONTENTS_DIR=./e2e/contents astro build --outDir ./dist-e2e --force",
+		"e2e:build": "AURELIA_CONTENTS_DIR=./e2e/contents astro build --force",
 		"e2e:local": "pnpm run e2e:build && playwright test -c e2e",
 		"e2e:ui": "pnpm run e2e:build && playwright test -c e2e --ui",
 		"e2e:update": "docker compose -f e2e/compose.yml run --build --rm playwright --update-snapshots",
 		"format": "oxfmt",
 		"format:check": "oxfmt --check",
-		"generate-types": "wrangler types",
+		"generate-types": "cf workers types",
 		"lint": "pnpm run lint:script && pnpm run lint:textlint && pnpm run format:check",
 		"lint:script": "oxlint --type-aware",
 		"lint:textlint": "textlint \"contents/**/*.mdx\"",
@@ -63,6 +63,7 @@
 		"@types/node": "26.6.12",
 		"@vanilla-extract/vite-plugin": "5.2.6",
 		"astro-expressive-code": "0.44.4",
+		"cf": "1.3.0",
 		"html-rewriter-wasm": "0.4.1",
 		"mdast-util-mdx-jsx": "3.2.2",
 		"oxfmt": "0.82.0",
@@ -82,8 +83,7 @@
 		"typescript": "6.0.3",
 		"ulid": "3.0.2",
 		"vite-plugin-glsl": "1.6.4",
-		"vitest": "5.1.2",
-		"wrangler": "4.174.0"
+		"vitest": "5.1.2"
 	},
 	"packageManager": "pnpm@12.30.1"
 }

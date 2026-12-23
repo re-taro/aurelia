@@ -20,7 +20,7 @@ runs:
     - name: Setup | Install dependencies
       shell: bash
       run: pnpm install --frozen-lockfile
-    # worker-configuration.d.ts と .astro/ は gitignore されている。型を使う lint / typecheck の前に生成する
+    # .cloudflare/ と .astro/ は gitignore されている。型を使う lint / typecheck の前に生成する
     - name: Setup | Generate types
       shell: bash
       run: |
